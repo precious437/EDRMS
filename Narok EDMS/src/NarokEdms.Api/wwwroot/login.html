@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — Narok ICT Attachment EDRMS</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body class="login-page">
+  <!-- Thin Kenya Flag Bar -->
+  <div class="ke-flag-strip" aria-hidden="true">
+    <span class="f-black"></span>
+    <span class="f-white"></span>
+    <span class="f-red"></span>
+    <span class="f-white"></span>
+    <span class="f-green"></span>
+  </div>
+
+  <!-- Clean Official Banner: Kenya Symbol Left | Title Center | Narok County Symbol Right -->
+  <header class="official-banner">
+    <img src="assets/kenya-coat-of-arms.jpg" alt="Republic of Kenya Coat of Arms" class="banner-symbol" />
+    <div class="banner-center">
+      <div class="banner-republic">Republic of Kenya &bull; County Government of Narok</div>
+      <h1>ICT Attachment EDRMS</h1>
+    </div>
+    <img src="assets/narok-county-logo.svg" alt="Narok County Government Official Symbol" class="banner-symbol" />
+  </header>
+
+  <main class="login-main">
+    <section class="login-card">
+      <div class="panel-header solid-green">
+        <h3 id="cardHeading">Sign In</h3>
+      </div>
+
+      <div class="panel-body">
+        <div id="authMessage" class="alert hidden" role="status"></div>
+
+        <!-- SIGN IN FORM -->
+        <form id="loginForm" class="login-form">
+          <label>
+            Email or Phone Number
+            <input id="identifierInput" type="text" placeholder="e.g. admin@narok.go.ke or 0712 345 678"
+              autocomplete="username" required />
+          </label>
+
+          <label>
+            Password
+            <input id="passwordInput" type="password" placeholder="Enter your password" autocomplete="current-password"
+              required />
+          </label>
+
+          <label>
+            One-Time Password (6-Digit OTP)
+            <div class="otp-row">
+              <input id="otpInput" type="text" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit OTP"
+                required />
+              <button type="button" id="sendOtpBtn" class="btn btn-navy">Get OTP</button>
+            </div>
+          </label>
+
+          <button type="submit" class="btn btn-green btn-block btn-lg">Sign In</button>
+
+          <div class="auth-switch">
+            New ICT officer?
+            <button type="button" id="showRegisterBtn" class="link-btn">Create a new account</button>
+          </div>
+        </form>
+
+        <!-- CREATE NEW ACCOUNT FORM -->
+        <form id="registerForm" class="login-form hidden">
+          <label>
+            Full Name
+            <input id="regNameInput" type="text" placeholder="e.g. Jane Naserian" required />
+          </label>
+
+          <label>
+            Employee Personal Number
+            <input id="regPersonalNoInput" type="text" placeholder="e.g. NCG-ICT-011" required />
+          </label>
+
+          <label>
+            Email Address
+            <input id="regEmailInput" type="email" placeholder="e.g. j.naserian@narok.go.ke" autocomplete="email"
+              required />
+          </label>
+
+          <label>
+            Phone Number
+            <input id="regPhoneInput" type="tel" placeholder="e.g. 0712 345 678 or +254 712 345 678" autocomplete="tel"
+              required />
+          </label>
+
+          <label>
+            ICT Role
+            <select id="regRoleSelect">
+              <option value="SystemPlatformAdmin">ICT Administrator (Admin)</option>
+              <option value="OfficerReviewer">ICT Officer / Supervisor</option>
+              <option value="RegistryOfficer">ICT Attachment Registry Officer</option>
+              <option value="DepartmentalRecordsOwner">ICT Attachment Coordinator</option>
+              <option value="HrPensionsOfficer">Attachee Confidential Custodian</option>
+              <option value="CountySecretary">Director of ICT</option>
+            </select>
+          </label>
+
+          <label>
+            Password
+            <input id="regPassInput" type="password" placeholder="Minimum 6 characters" minlength="6" required />
+          </label>
+
+          <label>
+            Confirm Password
+            <input id="regConfirmInput" type="password" placeholder="Re-enter password" minlength="6" required />
+          </label>
+
+          <button type="submit" class="btn btn-green btn-block btn-lg">Create Account</button>
+
+          <div class="auth-switch">
+            Already have an account?
+            <button type="button" id="showLoginBtn" class="link-btn">Back to Sign In</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const SESSION_KEY = "narok_ict_att_session_v1";
+    const ACCOUNTS_KEY = "narok_ict_att_accounts_v1";
+
+    const DEFAULT_OFFICERS = {
+      "admin@narok.go.ke": "s-admin",
+      "sysadmin@narok.go.ke": "s-admin",
+      "director.ict@narok.go.ke": "s-dir",
+      "secretariat.ict@narok.go.ke": "s-sec",
+      "attachments.ict@narok.go.ke": "s-coord",
+      "dsu.supervisor@narok.go.ke": "s-dsu",
+      "att.custodian@narok.go.ke": "s-conf",
+      "att.registry@narok.go.ke": "s-reg",
+      "helpdesk@narok.go.ke": "s-help"
+    };
+
+    localStorage.removeItem(SESSION_KEY);
+    if (sessionStorage.getItem(SESSION_KEY)) {
+      window.location.replace("index.html");
+    }
+
+    const msgEl = document.getElementById("authMessage");
+    const loginForm = document.getElementById("loginForm");
+    const registerForm = document.getElementById("registerForm");
+    const cardHeading = document.getElementById("cardHeading");
+    let generatedOtp = null;
+
+    function showMsg(text, isError = false) {
+      msgEl.textContent = text;
+      msgEl.classList.remove("hidden", "alert-error", "alert-success");
+      msgEl.classList.add(isError ? "alert-error" : "alert-success");
+    }
+
+    function normalizePhone(raw) {
+      const digits = raw.replace(/[^\d+]/g, "");
+      if (digits.startsWith("+254")) return "0" + digits.slice(4);
+      if (digits.startsWith("254") && digits.length >= 12) return "0" + digits.slice(3);
+      return digits;
+    }
+
+    function isValidEmail(val) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+    }
+
+    function isValidPhone(val) {
+      const normalized = normalizePhone(val);
+      return /^0[17]\d{8}$/.test(normalized) || /^\d{9,15}$/.test(normalized);
+    }
+
+    function loadAccounts() {
+      try { return JSON.parse(localStorage.getItem(ACCOUNTS_KEY) || "[]"); }
+      catch { return []; }
+    }
+
+    document.getElementById("showRegisterBtn").addEventListener("click", () => {
+      loginForm.classList.add("hidden");
+      registerForm.classList.remove("hidden");
+      cardHeading.textContent = "Create a New Account";
+      msgEl.classList.add("hidden");
+    });
+
+    document.getElementById("showLoginBtn").addEventListener("click", () => {
+      registerForm.classList.add("hidden");
+      loginForm.classList.remove("hidden");
+      cardHeading.textContent = "Sign In";
+      msgEl.classList.add("hidden");
+    });
+
+    document.getElementById("sendOtpBtn").addEventListener("click", () => {
+      const code = String(Math.floor(100000 + Math.random() * 900000));
+      generatedOtp = code;
+      document.getElementById("otpInput").value = code;
+      showMsg(`Your 6-digit OTP is ${code}.`, false);
+    });
+
+    // Create New Account handler
+    registerForm.addEventListener("submit", e => {
+      e.preventDefault();
+      const fullName = document.getElementById("regNameInput").value.trim();
+      const personalNumber = document.getElementById("regPersonalNoInput").value.trim().toUpperCase();
+      const email = document.getElementById("regEmailInput").value.trim().toLowerCase();
+      const phoneRaw = document.getElementById("regPhoneInput").value.trim();
+      const phone = normalizePhone(phoneRaw);
+      const role = document.getElementById("regRoleSelect").value;
+      const password = document.getElementById("regPassInput").value;
+      const confirm = document.getElementById("regConfirmInput").value;
+
+      if (!isValidEmail(email)) {
+        showMsg("Please enter a valid email address.", true);
+        return;
+      }
+      if (!isValidPhone(phoneRaw)) {
+        showMsg("Please enter a valid phone number (e.g. 0712 345 678 or +254 712 345 678).", true);
+        return;
+      }
+      if (password !== confirm) {
+        showMsg("Passwords do not match.", true);
+        return;
+      }
+
+      const accounts = loadAccounts();
+        if (accounts.some(a => a.email === email) || DEFAULT_OFFICERS[email]) {
+          showMsg("An account with this email address already exists.", true);
+          return;
+        }
+        if (accounts.some(a => a.phone === phone)) {
+          showMsg("An account with this phone number already exists.", true);
+          return;
+        }
+        if (accounts.some(a => a.personalNumber === personalNumber)) {
+          showMsg("An account with this Employee Personal Number already exists.", true);
+          return;
+        }
+
+        accounts.push({
+          id: `s-usr-${Date.now()}`,
+          fullName,
+          personalNumber,
+          email,
+          phone,
+          role,
+          password,
+          createdAt: new Date().toISOString()
+        });
+        localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
+
+        registerForm.reset();
+        registerForm.classList.add("hidden");
+        loginForm.classList.remove("hidden");
+        cardHeading.textContent = "Sign In";
+        document.getElementById("identifierInput").value = email;
+        document.getElementById("passwordInput").value = "";
+        document.getElementById("otpInput").value = "";
+        showMsg(`Account created for ${fullName}. Sign in with your email or phone number and OTP.`, false);
+      });
+
+    // Sign In with Email or Phone Number + Password + OTP
+    loginForm.addEventListener("submit", e => {
+      e.preventDefault();
+      const identifier = document.getElementById("identifierInput").value.trim();
+      const password = document.getElementById("passwordInput").value;
+      const otp = document.getElementById("otpInput").value.trim();
+      const key = identifier.toLowerCase();
+      const normalizedPhone = normalizePhone(identifier);
+
+      if (!isValidEmail(key) && !isValidPhone(identifier)) {
+        showMsg("Please enter a valid email address or phone number.", true);
+        return;
+      }
+      if (!/^\d{6}$/.test(otp)) {
+        showMsg("Enter a valid 6-digit OTP (click 'Get OTP' to generate one).", true);
+        return;
+      }
+      if (generatedOtp && otp !== generatedOtp) {
+        showMsg("The OTP entered does not match the generated code.", true);
+        return;
+      }
+
+      const accounts = loadAccounts();
+      const registered = accounts.find(a =>
+        a.email === key || (a.phone && a.phone === normalizedPhone)
+      );
+
+      if (registered) {
+        if (registered.password !== password) {
+          showMsg("Incorrect password for this account.", true);
+          return;
+        }
+      } else if (password.length < 4) {
+        showMsg("Please enter a valid password (at least 4 characters).", true);
+        return;
+      }
+
+      const session = {
+        staffId: registered ? registered.id : (DEFAULT_OFFICERS[key] || "s-admin"),
+        email: registered ? registered.email : (isValidEmail(key) ? key : null),
+        phone: registered ? registered.phone : (isValidPhone(identifier) ? normalizedPhone : null),
+        personalNumber: registered ? registered.personalNumber : null,
+        fullName: registered ? registered.fullName : identifier,
+        role: registered ? registered.role : null,
+        mfaVerified: true,
+        signedInAt: new Date().toISOString()
+      };
+
+      sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "project": {
+    "name": "Narok ICT Attachment EDMS",
+    "fullTitle": "Narok County Government — ICT Industrial Attachment Electronic Document & Records Management System (EDRMS)",
+    "version": "1.0.0",
+    "scope": "Department of ICT & e-Government — Industrial Attachment Applications, Placements, Logbooks, Evaluations, Confidential Attachee Dossiers & Completion Certificates",
+    "techStack": "C# / .NET 8 (ASP.NET Core Clean Architecture) + PostgreSQL 16",
+    "solutionFile": "NarokEdms.sln",
+    "preparingOffice": "Department of ICT & e-Government / Digital Systems Unit",
+    "statutoryAndTechnicalBaseline": [
+      "ICTA.4.2.003:2023 — Electronic Records Management Systems Standard",
+      "ICTA-4.3.003:2023 — Digitization of Public Records Standard (300 PPI)",
+      "Data Protection Act 2019 & General Regulations 2021 (ODPC)",
+      "Public Archives and Documentation Service Act (Cap 19) / KNADS",
+      "Access to Information Act 2016",
+      "Communications Authority NPKI & Government Certification Authority (GovCA)"
+    ]
+  },
+  "runtimeConfig": {
+    "sdkVersion": "8.0.100",
+    "urls": { "http": "http://127.0.0.1:5050", "https": "https://127.0.0.1:5051" },
+    "storage": {
+      "databaseSchema": "db/schema.sql",
+      "persistenceFile": "data/edms-database.json",
+      "objectStorePath": "data/objects",
+      "quarantinePath": "data/quarantine",
+      "maxUploadMb": 25
+    },
+    "security": {
+      "defaultAccessDecision": "DENY",
+      "requireMfaForSensitiveAndSigning": true,
+      "prohibitMobileForHighSensitivity": true,
+      "prohibitDelegatedSigningKeys": true
+    }
+  },
+  "branding": {
+    "template": "Republic of Kenya / County Government of Narok — Solid Color Institutional UI",
+    "logoPath": "src/NarokEdms.Api/wwwroot/assets/narok-county-logo.svg",
+    "solidColors": {
+      "solidGreen": "#14532D",
+      "solidGreenDark": "#0F3F22",
+      "solidNavy": "#1B365D",
+      "solidRed": "#B91C1C",
+      "solidGold": "#A16207",
+      "solidBlack": "#18181B",
+      "white": "#FFFFFF"
+    }
+  },
+  "classifications": [
+    { "code": "PUBLIC", "label": "Public Attachment Notice / Verified Certificate", "sensitivityLevel": 0, "requiresMfa": false },
+    { "code": "INTERNAL", "label": "ICT Attachment Administrative Record", "sensitivityLevel": 1, "requiresMfa": false },
+    { "code": "CONFIDENTIAL", "label": "Supervisor Evaluation & Placement Record", "sensitivityLevel": 2, "requiresMfa": true },
+    { "code": "RESTRICTED", "label": "Director ICT Executive Clearance Record", "sensitivityLevel": 3, "requiresMfa": true },
+    { "code": "SEALED_HR", "label": "Sealed Attachee Personal / ID / Medical / Disciplinary Compartment", "sensitivityLevel": 4, "requiresMfa": true }
+  ],
+  "retentionSchedules": [
+    { "code": "RET-ICT-ATT-01", "name": "ICT Attachment Applications & Unplaced Submissions", "triggerEvent": "INTAKE_CLOSURE", "activeYears": 1, "semiActiveYears": 2, "finalDisposition": "AuthorizedDestruction" },
+    { "code": "RET-ICT-ATT-02", "name": "Placed Attachee Dossiers, Logbooks & University Assessments", "triggerEvent": "COMPLETION", "activeYears": 2, "semiActiveYears": 5, "finalDisposition": "AuthorizedDestruction" },
+    { "code": "RET-ICT-ATT-03", "name": "Signed Placement Letters & Completion Certificates Register", "triggerEvent": "DECLARATION", "activeYears": 5, "semiActiveYears": 20, "finalDisposition": "ArchivalTransfer" }
+  ],
+  "organizationHierarchy": {
+    "units": [
+      { "code": "NCG", "parentCode": null, "depth": 1, "unitType": "County", "name": "Narok County Government", "officeLocation": "Narok Town HQ" },
+      { "code": "NCG-ICT", "parentCode": "NCG", "depth": 2, "unitType": "Department", "name": "Department of ICT & e-Government", "officeLocation": "County HQ ICT Wing" },
+      { "code": "NCG-ICT-DIR", "parentCode": "NCG-ICT", "depth": 3, "unitType": "Directorate", "name": "Directorate of ICT Services & Innovation", "officeLocation": "ICT Wing Floor 2" },
+      { "code": "NCG-ICT-DSU", "parentCode": "NCG-ICT-DIR", "depth": 4, "unitType": "Unit", "name": "Digital Systems Unit (Software & Web)", "officeLocation": "ICT Lab 01" },
+      { "code": "NCG-ICT-INFRA", "parentCode": "NCG-ICT-DIR", "depth": 4, "unitType": "Unit", "name": "ICT Infrastructure, Networks & Support Unit", "officeLocation": "Server Room & NOC" },
+      { "code": "NCG-ICT-SEC", "parentCode": "NCG-ICT-DIR", "depth": 4, "unitType": "Unit", "name": "Cybersecurity & Data Protection Unit", "officeLocation": "ICT Wing Room 206" },
+      { "code": "NCG-ICT-ATT", "parentCode": "NCG-ICT-DIR", "depth": 4, "unitType": "Section", "name": "ICT Industrial Attachment Coordination Section", "officeLocation": "ICT Wing Room 104" },
+      { "code": "NCG-ICT-ATT-REG", "parentCode": "NCG-ICT-ATT", "depth": 5, "unitType": "RegistryUnit", "name": "ICT Attachment Records & Confidential Registry", "officeLocation": "ICT Registry Strongroom" },
+      { "code": "NCG-ICT-ATT-DESK", "parentCode": "NCG-ICT-ATT-REG", "depth": 6, "unitType": "Desk", "name": "ICT Attachee Intake & Logbook Desk", "officeLocation": "ICT Wing Room 105" }
+    ],
+    "registries": [
+      { "code": "ICT-ATT", "name": "ICT Attachment Intake & Records Registry", "registryType": "Departmental", "location": "ICT Wing Ground Floor" },
+      { "code": "ICT-CONF", "name": "ICT Attachment Confidential Dossier Registry", "registryType": "SpecialConfidential", "location": "ICT Registry Strongroom" }
+    ],
+    "positions": [
+      { "code": "POS-DIR-ICT", "title": "Director of ICT & e-Government", "canSignAdvancedPki": true },
+      { "code": "POS-ICT-SEC", "title": "Office of Director ICT Secretariat", "canSignAdvancedPki": false },
+      { "code": "POS-ICT-COORD", "title": "ICT Industrial Attachment Coordinator", "canSignAdvancedPki": true },
+      { "code": "POS-SUP-DSU", "title": "Unit Supervisor — Digital Systems Unit", "canSignAdvancedPki": false },
+      { "code": "POS-SUP-INFRA", "title": "Unit Supervisor — ICT Infrastructure & Networks", "canSignAdvancedPki": false },
+      { "code": "POS-ATT-REG", "title": "ICT Attachment Registry Duty Officer", "canSignAdvancedPki": false },
+      { "code": "POS-ATT-CONF", "title": "Attachee Confidential Records Custodian", "canSignAdvancedPki": false },
+      { "code": "POS-ICT-HELP", "title": "ICT Support & Helpdesk Officer", "canSignAdvancedPki": false }
+    ]
+  },
+  "workflowTemplates": [
+    {
+      "code": "WF-ICT-ATT-APP",
+      "name": "ICT Attachment Application & Placement",
+      "stages": [
+        { "order": 1, "stageName": "Director ICT Intake & Slot Direction", "targetPositionCode": "POS-DIR-ICT", "slaHours": 24, "allowSecretariatTriage": true },
+        { "order": 2, "stageName": "ICT Attachment Coordinator Verification & Unit Allocation", "targetPositionCode": "POS-ICT-COORD", "slaHours": 48 },
+        { "order": 3, "stageName": "Director ICT Placement Approval & GovCA Signing", "targetPositionCode": "POS-DIR-ICT", "slaHours": 24, "requiresPkiSignature": true },
+        { "order": 4, "stageName": "ICT Attachment Registry Dispatch & Onboarding", "targetPositionCode": "POS-ATT-REG", "slaHours": 12 }
+      ]
+    },
+    {
+      "code": "WF-ICT-ATT-LOGBOOK",
+      "name": "Attachee Weekly Logbook & University Assessment Review",
+      "stages": [
+        { "order": 1, "stageName": "Unit Supervisor Logbook Grading & Remarks", "targetPositionCode": "POS-SUP-DSU", "slaHours": 24 },
+        { "order": 2, "stageName": "ICT Attachment Coordinator Endorsement", "targetPositionCode": "POS-ICT-COORD", "slaHours": 24 }
+      ]
+    },
+    {
+      "code": "WF-ICT-ATT-CERT",
+      "name": "ICT Attachment Clearance & Completion Certificate Issuance",
+      "stages": [
+        { "order": 1, "stageName": "Unit Supervisor Technical Clearance", "targetPositionCode": "POS-SUP-DSU", "slaHours": 24 },
+        { "order": 2, "stageName": "Coordinator Asset & Logbook Clearance", "targetPositionCode": "POS-ICT-COORD", "slaHours": 24 },
+        { "order": 3, "stageName": "Director ICT Completion Certificate PKI Signing", "targetPositionCode": "POS-DIR-ICT", "slaHours": 24, "requiresPkiSignature": true },
+        { "order": 4, "stageName": "Registry Dispatch & Permanent Archival", "targetPositionCode": "POS-ATT-REG", "slaHours": 12 }
+      ]
+    }
+  ],
+  "mandatoryAttachmentEnclosures": [
+    "Official University / College Introduction Letter",
+    "Student Identification Card Copy",
+    "National ID / Passport Copy (Stored in Sealed DPA 2019 Compartment)",
+    "NITA / Student Industrial Attachment Insurance Indemnity Cover",
+    "Weekly Logbook & University Assessment Form (Upon Placement)"
+  ]
+}

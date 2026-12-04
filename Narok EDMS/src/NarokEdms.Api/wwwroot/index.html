@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Narok County Government — ICT Attachment EDRMS</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="app-page">
+  <!-- Thin Kenya Flag Strip -->
+  <div class="ke-flag-strip" aria-hidden="true">
+    <span class="f-black"></span>
+    <span class="f-white"></span>
+    <span class="f-red"></span>
+    <span class="f-white"></span>
+    <span class="f-green"></span>
+  </div>
+
+  <!-- Single Clean Official Banner: Menu + Kenya Symbol Left | Title Center | Narok Symbol Right -->
+  <header class="official-banner">
+    <div class="banner-left-group">
+      <button type="button" id="menuToggleBtn" class="menu-toggle-btn" aria-label="Toggle Menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <span>Menu</span>
+      </button>
+      <img src="assets/kenya-coat-of-arms.jpg" alt="Republic of Kenya Coat of Arms" class="banner-symbol" />
+    </div>
+
+    <div class="banner-center">
+      <div class="banner-republic">Republic of Kenya &bull; County Government of Narok</div>
+      <h1>ICT Industrial Attachment EDRMS</h1>
+    </div>
+
+    <img src="assets/narok-county-logo.svg" alt="Narok County Government Official Symbol" class="banner-symbol" />
+  </header>
+
+  <!-- Collapsible Sidebar Backdrop -->
+  <div id="sidebarBackdrop" class="sidebar-backdrop hidden" aria-hidden="true"></div>
+
+  <!-- Collapsible #14532D Forest Green Menu Drawer -->
+  <aside id="sidebar" class="sidebar collapsed" aria-label="ICT Attachment Modules">
+    <div class="sidebar-head">
+      <span>ICT Attachment Menu</span>
+      <button type="button" id="sidebarCloseBtn" class="sidebar-close-btn" aria-label="Close Menu">&times;</button>
+    </div>
+
+    <div class="actor-box">
+      <div class="actor-box-title">Signed-In Officer</div>
+      <label for="actorSelect" class="sr-only">Active ICT Officer</label>
+      <select id="actorSelect"></select>
+      <label class="mfa-check">
+        <input type="checkbox" id="mfaToggle" checked />
+        <span>MFA Verified</span>
+      </label>
+      <button type="button" id="logoutBtn" class="btn btn-red btn-sm btn-block">Sign Out</button>
+    </div>
+
+    <nav class="nav">
+      <button type="button" class="nav-btn active" data-view="dashboard">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        <span>Records Center</span>
+      </button>
+      <button type="button" class="nav-btn" data-view="registry">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M4 13h5l2 3h2l2-3h5"/></svg>
+        <span>Attachment Intake</span>
+      </button>
+      <button type="button" class="nav-btn" data-view="inbox">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>Placement &amp; Logbook Inbox</span>
+      </button>
+      <button type="button" class="nav-btn" data-view="search">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span>Attachee Records Search</span>
+      </button>
+      <button type="button" class="nav-btn" data-view="physical">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18v13H3z"/><path d="M3 7l2-4h6l2 4"/></svg>
+        <span>Physical File Custody</span>
+      </button>
+      <button type="button" class="nav-btn" data-view="signing">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        <span>Signing &amp; Verification</span>
+      </button>
+      <button type="button" class="nav-btn" data-view="org">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="4"/><rect x="2" y="17" width="6" height="4"/><rect x="9" y="17" width="6" height="4"/><rect x="16" y="17" width="6" height="4"/><path d="M12 7v5M5 17v-5h14v5M12 12v5"/></svg>
+        <span>ICT Placement Units</span>
+      </button>
+      <button type="button" class="nav-btn" data-view="audit">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l7 4v6c0 5-3.5 9-7 10-3.5-1-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
+        <span>Audit Trail</span>
+      </button>
+    </nav>
+  </aside>
+
+  <!-- Clean Full-Width Workspace -->
+  <main class="workspace-main">
+    <div id="toastBar" class="toast hidden" role="status"></div>
+
+    <!-- VIEW 1: RECORDS CENTER (DASHBOARD) -->
+    <section id="view-dashboard" class="view active">
+      <div class="subtab-bar" data-tab-group="dash">
+        <button type="button" class="subtab active" data-tab="dash-all">All Attachment Records <span class="tab-count" id="cntAllDocs">0</span></button>
+        <button type="button" class="subtab" data-tab="dash-declared">Declared Masters <span class="tab-count" id="cntDeclared">0</span></button>
+        <button type="button" class="subtab" data-tab="dash-sealed">Sealed DPA 2019 <span class="tab-count" id="cntSealed">0</span></button>
+        <button type="button" class="subtab" data-tab="dash-units">ICT Placement Units <span class="tab-count" id="cntUnits">0</span></button>
+        <button type="button" class="subtab" data-tab="dash-analytics">Analytics</button>
+      </div>
+
+      <div class="tab-pane active" id="pane-dash-all">
+        <div class="pane-head">
+          <div>
+            <h2>Attachment Records Register</h2>
+            <p class="pane-desc">Select any record to preview, edit, download, declare/undeclare, or delete.</p>
+          </div>
+          <div class="pane-tools">
+            <input id="dashFilterInput" type="search" class="inline-search" placeholder="Filter by reference, title, or classification..." aria-label="Filter attachment records" />
+            <button type="button" id="dashNewIntakeBtn" class="btn btn-green">+ New Intake</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="clean-table">
+            <thead>
+              <tr>
+                <th>Reference</th><th>Document Title</th><th>Unit</th>
+                <th>Classification</th><th>Lifecycle</th><th class="col-act">Action</th>
+              </tr>
+            </thead>
+            <tbody id="recordsRegisterBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tab-pane" id="pane-dash-declared">
+        <div class="pane-head">
+          <div>
+            <h2>Declared Master Records</h2>
+            <p class="pane-desc">Official records retained under Cap 19. Open a record to undeclare if authorized.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="clean-table">
+            <thead>
+              <tr>
+                <th>Reference</th><th>Declared Record Title</th><th>Unit</th>
+                <th>Classification</th><th>Status</th><th class="col-act">Action</th>
+              </tr>
+            </thead>
+            <tbody id="declaredRecordsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tab-pane" id="pane-dash-sealed">
+        <div class="pane-head">
+          <div>
+            <h2>Sealed Personal &amp; Medical Dossiers</h2>
+            <p class="pane-desc">Protected under Data Protection Act 2019 — accessible only to Attachee Confidential Custodian with MFA.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="clean-table">
+            <thead>
+              <tr>
+                <th>Reference</th><th>Protected Title / Safe Stub</th>
+                <th>Access Status</th><th>Lifecycle</th><th class="col-act">Action</th>
+              </tr>
+            </thead>
+            <tbody id="sealedRecordsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tab-pane" id="pane-dash-units">
+        <div class="pane-head">
+          <div>
+            <h2>ICT Placement Units Overview</h2>
+            <p class="pane-desc">Active attachment workload and custody across Narok County ICT units.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="clean-table">
+            <thead>
+              <tr>
+                <th>Unit Code</th><th>ICT Placement Unit</th><th>Active Cases</th>
+                <th>Overdue</th><th>Declared Records</th><th>Folders on Loan</th>
+              </tr>
+            </thead>
+            <tbody id="deptMetricsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tab-pane" id="pane-dash-analytics">
+        <div class="pane-head">
+          <div>
+            <h2>ICT Attachment Analytics</h2>
+            <p class="pane-desc">Live operational metrics across records, signatures, placement units, and audit events.</p>
+          </div>
+        </div>
+
+        <div class="stat-strip" id="analyticsSummaryBar"></div>
+
+        <div class="analytics-grid">
+          <div class="analytics-section">
+            <h3>Records by Security Classification</h3>
+            <div id="chartClassification" class="bar-chart"></div>
+          </div>
+
+          <div class="analytics-section">
+            <h3>Records by Lifecycle Stage</h3>
+            <div id="chartLifecycle" class="bar-chart"></div>
+          </div>
+
+          <div class="analytics-section">
+            <h3>ICT Placement Unit Distribution</h3>
+            <div id="chartUnits" class="bar-chart"></div>
+          </div>
+
+          <div class="analytics-section">
+            <h3>Audit &amp; Security Events</h3>
+            <div id="chartAudit" class="bar-chart"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: ATTACHMENT INTAKE -->
+    <section id="view-registry" class="view">
+      <div class="subtab-bar" data-tab-group="reg">
+        <button type="button" class="subtab active" data-tab="reg-form">New Attachment Intake Form</button>
+        <button type="button" class="subtab" data-tab="reg-receipt">Latest Intake Receipt</button>
+      </div>
+
+      <div class="tab-pane active" id="pane-reg-form">
+        <div class="pane-head">
+          <div>
+            <h2>Register Incoming ICT Attachment Document</h2>
+            <p class="pane-desc">Captures university letters, logbooks, or clearance documents and routes them to the Director of ICT.</p>
+          </div>
+        </div>
+        <form id="registryForm" class="clean-form">
+          <div class="form-row">
+            <label>Receiving ICT Registry<select id="regSelect" required></select></label>
+            <label>Target ICT Placement Unit<select id="unitSelect" required></select></label>
+          </div>
+          <div class="form-row">
+            <label>Submission Channel
+              <select id="channelSelect">
+                <option value="WalkInMail">Walk-in Student Submission</option>
+                <option value="Email">University / Student Official Email</option>
+                <option value="CitizenPortal">Narok Student Attachment Portal</option>
+                <option value="Courier">University Registrar Courier</option>
+                <option value="InterOfficeMail">ICT Supervisor Handover</option>
+              </select>
+            </label>
+            <label>Security Classification
+              <select id="sensitivitySelect">
+                <option value="Internal">Internal — Introduction Letter / Application</option>
+                <option value="Confidential">Confidential — Logbook / Supervisor Assessment</option>
+                <option value="Restricted">Restricted — Placement / Clearance Record</option>
+                <option value="SealedHr">Sealed — Student National ID / Medical / NITA Indemnity</option>
+                <option value="Public">Public — Verified Certificate / Intake Notice</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-row">
+            <label>University / College &amp; Student Name<input id="senderInput" placeholder="e.g. Maasai Mara University — Brian Kiprotich" required /></label>
+            <label>Addressed To<input id="recipientInput" value="Director of ICT &amp; e-Government, Narok County Government" required /></label>
+          </div>
+          <label>Document Subject (Course &amp; Attachment Intake)<input id="subjectInput" placeholder="e.g. ICT Attachment Application — BSc Computer Science (May–Aug 2026)" required /></label>
+          <div class="form-row">
+            <label>University Ref / Student Reg. No.<input id="origRefInput" placeholder="e.g. MMU/SCI/ATT/2026/088" /></label>
+            <label>Attachment Filename<input id="fileNameInput" value="university-intro-letter.pdf" required /></label>
+          </div>
+          <label>Document Summary / Mandatory Enclosures<textarea id="contentInput" rows="3" required>Enclosures verified: University Introduction Letter, Student ID Copy, NITA Industrial Attachment Insurance Cover, CV.</textarea></label>
+          <label class="seal-strip"><input type="checkbox" id="sealCheckbox" /> Seal student personal documents (National ID / Medical / NITA) — restricted to Confidential Custodian</label>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-green">Register Record &amp; Start Placement Workflow</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="tab-pane" id="pane-reg-receipt">
+        <div class="pane-head">
+          <div><h2>Intake Receipt &amp; Tracking Reference</h2></div>
+        </div>
+        <pre id="registryOutput" class="console-box">No intake receipt generated in this session yet. Submit an application under "New Attachment Intake Form".</pre>
+      </div>
+    </section>
+
+    <!-- VIEW 3: PLACEMENT & LOGBOOK INBOX -->
+    <section id="view-inbox" class="view">
+      <div class="subtab-bar" data-tab-group="inbox">
+        <button type="button" class="subtab active" data-tab="inbox-mine">My Action Queue <span class="tab-count" id="cntMyTasks">0</span></button>
+        <button type="button" class="subtab" data-tab="inbox-all">All Active County Tasks <span class="tab-count" id="cntAllTasks">0</span></button>
+        <button type="button" class="subtab" data-tab="inbox-defs">Workflow Templates</button>
+      </div>
+
+      <div class="tab-pane active" id="pane-inbox-mine">
+        <div class="table-wrap">
+          <table class="clean-table">
+            <thead>
+              <tr>
+                <th>Workflow</th><th>Stage</th><th>Position Queue</th>
+                <th>Instructions / File</th><th>Status</th><th>Sent</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="inboxTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tab-pane" id="pane-inbox-all">
+        <div class="table-wrap">
+          <table class="clean-table">
+            <thead>
+              <tr>
+                <th>Workflow</th><th>Stage</th><th>Position Queue</th>
+                <th>Instructions / File</th><th>Status</th><th>Sent</th>
+              </tr>
+            </thead>
+            <tbody id="allTasksTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tab-pane" id="pane-inbox-defs">
+        <div class="table-wrap">
+          <table class="clean-table">
+            <thead>
+              <tr><th>Code</th><th>Workflow Name</th><th>Routing Stages</th></tr>
+            </thead>
+            <tbody id="workflowDefsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: ATTACHEE RECORDS SEARCH -->
+    <section id="view-search" class="view">
+      <div class="subtab-bar" data-tab-group="search">
+        <button type="button" class="subtab active" data-tab="search-main">Full-Text &amp; Kiswahili Synonym Search</button>
+      </div>
+
+      <div class="tab-pane active" id="pane-search-main">
+        <div class="toolbar-row">
+          <input id="searchInput" placeholder="Search attachee name, university, ref number, NITA, kiambatisho, mwanafunzi..." />
+          <button type="button" id="searchBtn" class="btn btn-green">Search Records</button>
+        </div>
+        <div class="table-wrap">
+          <table class="clean-table">
+            <thead>
+              <tr><th>Reference</th><th>Document Title</th><th>Classification</th><th>Excerpt</th><th class="col-act">Action</th></tr>
+            </thead>
+            <tbody id="searchResultsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: PHYSICAL FILE CUSTODY -->
+    <section id="view-physical" class="view">
+      <div class="subtab-bar" data-tab-group="phy">
+        <button type="button" class="subtab active" data-tab="phy-register">Custody Register <span class="tab-count" id="cntPhy">0</span></button>
+        <button type="button" class="subtab" data-tab="phy-add">+ Register Folder / Logbook</button>
+      </div>
+
+      <div class="tab-pane active" id="pane-phy-register">
+        <div class="table-wrap">
+          <table class="clean-table">
+            <thead>
+              <tr>
+                <th>Barcode</th><th>Folder / Logbook Ref</th><th>Location</th>
+                <th>Digitization</th><th>Status</th><th class="col-act">Action</th>
+              </tr>
+            </thead>
+            <tbody id="physicalBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tab-pane" id="pane-phy-add">
+        <form id="physicalForm" class="clean-form narrow-form">
+          <label>Folder / Logbook Reference<input id="phyRefInput" placeholder="e.g. LOGBOOK-ATT-2026-021" required /></label>
+          <label>Building<input id="phyBuildingInput" value="County HQ ICT Wing" required /></label>
+          <label>Room<input id="phyRoomInput" value="ICT Registry Strongroom" required /></label>
+          <label>Cabinet / Shelf &amp; Box<input id="phyShelfInput" placeholder="e.g. Cabinet A / Shelf 03 / Box Q2" required /></label>
+          <div class="form-actions"><button type="submit" class="btn btn-green">Issue Barcode &amp; Register Folder</button></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- VIEW 6: SIGNING & VERIFICATION -->
+    <section id="view-signing" class="view">
+      <div class="subtab-bar" data-tab-group="sign">
+        <button type="button" class="subtab active" data-tab="sign-ledger">Signed Letters &amp; Certificates <span class="tab-count" id="cntSigs">0</span></button>
+        <button type="button" class="subtab" data-tab="sign-exec">Sign Document (GovCA PKI)</button>
+        <button type="button" class="subtab" data-tab="sign-verify">Public Verification Lookup</button>
+      </div>
+
+      <div class="tab-pane active" id="pane-sign-ledger">
+        <div class="table-wrap">
+          <table class="clean-table">
+            <thead>
+              <tr><th>Verification Code</th><th>Document Ref</th><th>Signatory</th><th>Certificate Serial</th><th>SHA-256 Digest</th></tr>
+            </thead>
+            <tbody id="signaturesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tab-pane" id="pane-sign-exec">
+        <div class="toolbar-row narrow-toolbar">
+          <select id="signDocSelect"></select>
+          <button type="button" id="signDocBtn" class="btn btn-green">Sign with Director ICT Certificate (MFA)</button>
+        </div>
+        <pre id="signOutput" class="console-box hidden"></pre>
+      </div>
+
+      <div class="tab-pane" id="pane-sign-verify">
+        <div class="toolbar-row narrow-toolbar">
+          <input id="verifyCodeInput" placeholder="Enter NCG-VERIFY-... (e.g. NCG-VERIFY-ICTATT01)" />
+          <button type="button" id="verifyBtn" class="btn btn-navy">Verify Code</button>
+        </div>
+        <pre id="verifyOutput" class="console-box hidden"></pre>
+      </div>
+    </section>
+
+    <!-- VIEW 7: ICT PLACEMENT UNITS -->
+    <section id="view-org" class="view">
+      <div class="subtab-bar" data-tab-group="org">
+        <button type="button" class="subtab active" data-tab="org-grid">ICT Placement Units Hierarchy</button>
+        <button type="button" class="subtab" data-tab="org-add">+ Add ICT Unit / Desk</button>
+      </div>
+
+      <div class="tab-pane active" id="pane-org-grid">
+        <div class="table-wrap">
+          <table class="clean-table">
+            <thead>
+              <tr><th>Level</th><th>Code</th><th>ICT Organization Unit</th><th>Type</th><th>Location</th><th>Status</th></tr>
+            </thead>
+            <tbody id="orgTreeBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tab-pane" id="pane-org-add">
+        <form id="orgUnitForm" class="clean-form narrow-form">
+          <label>Parent ICT Unit<select id="parentUnitSelect" required></select></label>
+          <label>Unit Type
+            <select id="unitTypeSelect">
+              <option value="Unit">Unit</option>
+              <option value="Section">Section</option>
+              <option value="Desk">Desk</option>
+              <option value="RegistryUnit">Registry Unit</option>
+            </select>
+          </label>
+          <label>Unit Code<input id="unitCodeInput" placeholder="e.g. NCG-ICT-DSU-MOBILE" required /></label>
+          <label>Unit Name<input id="unitNameInput" placeholder="e.g. Mobile Apps Attachment Desk" required /></label>
+          <label>Office Location<input id="unitLocationInput" placeholder="e.g. ICT Lab 02" required /></label>
+          <div class="form-actions"><button type="submit" class="btn btn-green">Create ICT Unit</button></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- VIEW 8: AUDIT TRAIL -->
+    <section id="view-audit" class="view">
+      <div class="subtab-bar" data-tab-group="audit">
+        <button type="button" class="subtab active" data-tab="audit-all">All Audit Events <span class="tab-count" id="cntAudit">0</span></button>
+        <button type="button" class="subtab" data-tab="audit-sec">Denials &amp; Quarantines</button>
+        <div class="subtab-spacer"></div>
+        <button type="button" id="verifyAuditBtn" class="btn btn-navy btn-sm subtab-action">Verify Hash Chain</button>
+      </div>
+
+      <div id="auditChainBanner" class="notice-bar"></div>
+
+      <div class="tab-pane active" id="pane-audit-all">
+        <div class="table-wrap">
+          <table class="clean-table">
+            <thead>
+              <tr><th>Seq</th><th>Action</th><th>Resource</th><th>Result</th><th>Details</th><th>SHA-256 Hash</th></tr>
+            </thead>
+            <tbody id="auditBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tab-pane" id="pane-audit-sec">
+        <div class="table-wrap">
+          <table class="clean-table">
+            <thead>
+              <tr><th>Seq</th><th>Action</th><th>Resource</th><th>Result</th><th>Details</th><th>SHA-256 Hash</th></tr>
+            </thead>
+            <tbody id="auditSecBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Document Viewer Modal -->
+    <div id="docModal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-box">
+        <div class="panel-header solid-green">
+          <h3 id="modalTitle">Document Preview</h3>
+          <button type="button" id="closeModalBtn" class="modal-close-btn" aria-label="Close Preview">Close</button>
+        </div>
+        <div class="panel-body modal-scroll">
+          <div id="modalMeta" class="doc-meta-strip"></div>
+          <div id="modalContent" class="doc-sheet"></div>
+
+          <!-- Inline Edit Document Panel -->
+          <div id="editDocBox" class="edit-doc-box hidden">
+            <div class="edit-header">Edit Document</div>
+            <div class="dv-fields">
+              <label class="dv-field">
+                <span>Document Title</span>
+                <input id="editTitleInput" type="text" />
+              </label>
+              <label class="dv-field">
+                <span>Security Classification</span>
+                <select id="editSensitivitySelect">
+                  <option value="Internal">Internal</option>
+                  <option value="Confidential">Confidential</option>
+                  <option value="Restricted">Restricted</option>
+                  <option value="SealedHr">SealedHr (DPA 2019)</option>
+                  <option value="Public">Public</option>
+                </select>
+              </label>
+              <label class="dv-field">
+                <span>Document Content</span>
+                <textarea id="editContentInput" rows="5"></textarea>
+              </label>
+            </div>
+            <div class="dv-actions">
+              <button type="button" id="cancelEditBtn" class="btn btn-outline">Cancel</button>
+              <button type="button" id="saveEditBtn" class="btn btn-green">Save Changes</button>
+            </div>
+          </div>
+
+          <!-- Clean Stacked Delete Verification Panel -->
+          <div id="deleteVerifyBox" class="delete-verify-box hidden">
+            <div class="dv-header">
+              <svg class="dv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              <span>Verify Document Deletion</span>
+            </div>
+            <p id="deleteVerifyText" class="dv-text"></p>
+            <div class="dv-fields">
+              <label class="dv-field">
+                <span>Reason for Deletion</span>
+                <textarea id="deleteReasonInput" rows="2" placeholder="State the official reason for removing this document..."></textarea>
+              </label>
+              <label class="dv-field">
+                <span>Confirmation — Type <strong class="dv-keyword">DELETE</strong> below</span>
+                <input id="deleteConfirmInput" type="text" placeholder="Type DELETE" autocomplete="off" />
+              </label>
+            </div>
+            <div class="dv-actions">
+              <button type="button" id="cancelDeleteBtn" class="btn btn-outline">Cancel</button>
+              <button type="button" id="confirmDeleteBtn" class="btn btn-red">Confirm Permanent Delete</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <div class="modal-footer-group">
+            <button type="button" id="modalDownloadBtn" class="btn btn-navy">Download</button>
+            <button type="button" id="modalEditBtn" class="btn btn-green">Edit</button>
+            <button type="button" id="modalDeclareToggleBtn" class="btn btn-green">Declare Record</button>
+          </div>
+          <button type="button" id="modalDeleteBtn" class="btn btn-red">Delete</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Quiet Official Footer -->
+  <footer class="status-bar" id="statusBar"></footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

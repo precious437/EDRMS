@@ -1,0 +1,38 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: narok-edms-db
+    environment:
+      POSTGRES_DB: narok_edms
+      POSTGRES_USER: edms_app
+      POSTGRES_PASSWORD: ${EDMS_DB_PASSWORD:-ChangeMeBeforeProduction!}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+
+  narok-edms-api:
+    build: .
+    container_name: narok-edms-api
+    ports:
+      - "5050:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__DefaultConnection: "Host=postgres;Port=5432;Database=narok_edms;Username=edms_app;Password=${EDMS_DB_PASSWORD:-ChangeMeBeforeProduction!}"
+      Edms__ObjectStorePath: "/var/edms/objects"
+      Edms__QuarantinePath: "/var/edms/quarantine"
+      Edms__BackupPath: "/var/edms/backups"
+    volumes:
+      - edms_objects:/var/edms/objects
+      - edms_quarantine:/var/edms/quarantine
+      - edms_backups:/var/edms/backups
+    depends_on:
+      - postgres
+
+volumes:
+  pgdata:
+  edms_objects:
+  edms_quarantine:
+  edms_backups:
+

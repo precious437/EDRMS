@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" role="img" aria-label="Narok County Government Official Emblem">
+  <defs>
+    <clipPath id="shieldClip">
+      <path d="M110 49 C133 57, 145 81, 141 113 C137 141, 123 159, 110 168 C97 159, 83 141, 79 113 C75 81, 87 57, 110 49 Z"/>
+    </clipPath>
+    <path id="topArc" d="M 30,110 A 80,80 0 0,1 190,110" fill="none"/>
+  </defs>
+
+  <!-- Outer ceremonial solid seal ring -->
+  <circle cx="110" cy="110" r="102" fill="#0f3f22" stroke="#c89b3c" stroke-width="5"/>
+  <circle cx="110" cy="110" r="92" fill="none" stroke="#c89b3c" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+  <!-- Inner solid white & forest green seal -->
+  <circle cx="110" cy="110" r="85" fill="#ffffff" stroke="#14532d" stroke-width="2.5"/>
+
+  <!-- Crossed Maasai Spears (Solid Gold & Slate) -->
+  <g stroke="#c89b3c" stroke-width="4.5" stroke-linecap="round">
+    <line x1="56" y1="164" x2="164" y2="54"/>
+    <line x1="164" y1="164" x2="56" y2="54"/>
+  </g>
+  <polygon points="164,54 150,58 160,68" fill="#cbd5e1" stroke="#475569" stroke-width="1"/>
+  <polygon points="56,54 70,58 60,68" fill="#cbd5e1" stroke="#475569" stroke-width="1"/>
+
+  <!-- Solid Gold Sun -->
+  <circle cx="110" cy="60" r="14" fill="#c89b3c"/>
+
+  <!-- Heraldic Maasai Shield in Solid Kenya Flag Colours -->
+  <path d="M110 46 C135 55, 148 80, 144 114 C140 144, 125 162, 110 172 C95 162, 80 144, 76 114 C72 80, 85 55, 110 46 Z"
+        fill="#000000" stroke="#c89b3c" stroke-width="3.5"/>
+  <g clip-path="url(#shieldClip)">
+    <rect x="70" y="45" width="80" height="39" fill="#000000"/>
+    <rect x="70" y="84" width="80" height="5" fill="#ffffff"/>
+    <rect x="70" y="89" width="80" height="38" fill="#bb0000"/>
+    <rect x="70" y="127" width="80" height="5" fill="#ffffff"/>
+    <rect x="70" y="132" width="80" height="44" fill="#14532d"/>
+    <path d="M84 95 L94 108 L84 121" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M136 95 L126 108 L136 121" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linejoin="round"/>
+    <circle cx="110" cy="108" r="11" fill="#000000" stroke="#c89b3c" stroke-width="2.5"/>
+    <path d="M104 111 L110 101 L116 111 Z" fill="#c89b3c"/>
+  </g>
+
+  <!-- Solid Gold Laurel Wreaths -->
+  <path d="M46 120 C42 150, 62 178, 92 186" fill="none" stroke="#c89b3c" stroke-width="4" stroke-linecap="round"/>
+  <path d="M174 120 C178 150, 158 178, 128 186" fill="none" stroke="#c89b3c" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Bottom Ceremonial Solid Forest Green Ribbon -->
+  <path d="M42 176 Q110 198 178 176 L172 194 Q110 214 48 194 Z" fill="#14532d" stroke="#c89b3c" stroke-width="2"/>
+  <text x="110" y="193" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" font-weight="700" fill="#ffffff" letter-spacing="1.2">NAROK COUNTY</text>
+
+  <!-- Top Circular Arc Text -->
+  <text font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#f3d586" letter-spacing="1.6">
+    <textPath href="#topArc" startOffset="50%" text-anchor="middle">REPUBLIC OF KENYA • COUNTY GOVT</textPath>
+  </text>
+</svg>
